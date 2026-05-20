@@ -1,0 +1,32 @@
+# Secrets
+.env
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+
+# Data (nunca versionar dados sensíveis)
+data/uploads/
+data/alerts.jsonl
+data/video_dataset/
+data/annotations/*.json
+
+# Modelos treinados (grandes demais para git — usar Git LFS ou Azure Blob)
+video/weights/best.pt
+anomaly/isolation_forest.pkl
+video/runs/
+
+# Streamlit
+.streamlit/
+
+# IDE
+.vscode/
+.idea/
+*.DS_Store

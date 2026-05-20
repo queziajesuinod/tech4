@@ -1,0 +1,17 @@
+# Dataset para detecção de sangramento anômalo em procedimentos clínicos
+# Formato Ultralytics YOLOv8
+
+path: ../data/video_dataset   # raiz do dataset
+train: images/train
+val: images/val
+test: images/test
+
+nc: 2
+names:
+  0: anomalous_bleeding
+  1: nonverbal_discomfort
+
+# Fontes sugeridas para coleta de dados:
+# - Cholec80 (endoscopia/laparoscopia pública): https://cholec80.computer-vision-tjn.com
+# - HeiSurf / CholecSeg8k (segmentação cirúrgica)
+# - Dados sintéticos gerados com augmentação de cor (hue shift para simulação de sangue)

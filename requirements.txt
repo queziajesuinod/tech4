@@ -1,0 +1,32 @@
+# ─── Core — roda a demo, API e dashboard sem GPU ───────────────────────────
+# API
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+python-multipart==0.0.12
+python-dotenv==1.0.1
+pydantic==2.9.2
+requests==2.32.3
+
+# Azure (funciona com fallback se sem credenciais)
+azure-storage-blob==12.23.1
+azure-cognitiveservices-speech==1.41.1
+azure-ai-textanalytics==5.3.0
+azure-core==1.32.0
+
+# Audio (sem torch)
+librosa==0.10.2.post1
+soundfile==0.12.1
+numpy>=2.0.0
+
+# Anomaly detection
+scikit-learn==1.5.2
+
+# Dashboard
+streamlit==1.40.2
+plotly==5.24.1
+
+# Video (apenas OpenCV — sem torch/YOLO para o modo mock)
+opencv-python-headless>=4.10.0
+
+# Utilities
+Pillow>=10.0.0

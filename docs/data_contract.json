@@ -1,0 +1,118 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ModalityScore",
+  "description": "Contrato de dados entre módulos de análise multimodal",
+  "type": "object",
+  "required": ["session_id", "modality", "score", "risk_level", "evidences", "timestamp"],
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "description": "UUID da sessão de análise"
+    },
+    "modality": {
+      "type": "string",
+      "enum": ["video", "audio", "text"],
+      "description": "Modalidade de entrada analisada"
+    },
+    "score": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Score de risco normalizado (0=sem risco, 1=alto risco)"
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "critical"],
+      "description": "Nível de risco categorizado"
+    },
+    "evidences": {
+      "type": "array",
+      "description": "Lista de evidências detectadas",
+      "items": {
+        "type": "object",
+        "required": ["type", "confidence", "description"],
+        "properties": {
+          "type": { "type": "string" },
+          "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "description": { "type": "string" },
+          "frame": { "type": "integer", "description": "Frame de vídeo (apenas para modality=video)" },
+          "timestamp_ms": { "type": "number", "description": "Tempo em ms (para áudio/vídeo)" },
+          "bbox": {
+            "type": "array",
+            "description": "Bounding box [x1, y1, x2, y2] (apenas para modality=video)",
+            "items": { "type": "number" },
+            "minItems": 4,
+            "maxItems": 4
+          }
+        }
+      }
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC do momento da análise"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Metadados adicionais específicos por modalidade",
+      "properties": {
+        "duration_ms": { "type": "number" },
+        "file_name": { "type": "string" },
+        "model_version": { "type": "string" },
+        "processing_time_ms": { "type": "number" }
+      }
+    }
+  },
+  "examples": [
+    {
+      "session_id": "550e8400-e29b-41d4-a716-446655440000",
+      "modality": "video",
+      "score": 0.82,
+      "risk_level": "high",
+      "evidences": [
+        {
+          "type": "anomalous_bleeding",
+          "confidence": 0.91,
+          "description": "Sangramento anômalo detectado na região pélvica",
+          "frame": 342,
+          "timestamp_ms": 11400,
+          "bbox": [120, 80, 310, 250]
+        }
+      ],
+      "timestamp": "2026-05-20T14:30:00Z",
+      "metadata": {
+        "duration_ms": 30000,
+        "file_name": "consulta_001.mp4",
+        "model_version": "yolov8n-ft-v1.0",
+        "processing_time_ms": 4200
+      }
+    },
+    {
+      "session_id": "550e8400-e29b-41d4-a716-446655440000",
+      "modality": "audio",
+      "score": 0.65,
+      "risk_level": "medium",
+      "evidences": [
+        {
+          "type": "anxiety_pattern",
+          "confidence": 0.78,
+          "description": "Padrão prosódico de ansiedade elevada detectado",
+          "timestamp_ms": 8200
+        },
+        {
+          "type": "postpartum_depression_marker",
+          "confidence": 0.61,
+          "description": "Marcadores de depressão pós-parto identificados na transcrição",
+          "timestamp_ms": 15000
+        }
+      ],
+      "timestamp": "2026-05-20T14:30:05Z",
+      "metadata": {
+        "duration_ms": 30000,
+        "file_name": "consulta_001.wav",
+        "model_version": "azure-speech+librosa-v1.0",
+        "processing_time_ms": 6800
+      }
+    }
+  ]
+}

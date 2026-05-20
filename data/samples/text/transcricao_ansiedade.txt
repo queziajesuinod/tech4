@@ -1,0 +1,11 @@
+[Transcrição de consulta — gerada por Azure Speech-to-Text]
+
+Médica: Como você está se sentindo?
+Paciente: Doutora, eu tô muito nervosa... sinto muita ansiedade toda hora.
+Tô preocupada com tudo, com o bebê, com o marido, com o trabalho...
+Às vezes dá um pânico que eu não consigo respirar, sabe?
+Fico agitada sem conseguir parar.
+
+Médica: Há quanto tempo está assim?
+Paciente: Faz umas três semanas. Tenho medo que seja alguma coisa grave.
+Não tô conseguindo dormir direito por causa da preocupada que fico.

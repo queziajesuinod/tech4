@@ -1,0 +1,15 @@
+# ─── ML — instale APÓS requirements.txt para treino/inferência YOLOv8 ────────
+# Requer Python 3.11–3.13 e suporte a CUDA (opcional)
+#
+# Instalar:
+#   pip install -r requirements-ml.txt
+#
+# Se quiser GPU (CUDA 12.x):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+
+# Python 3.13: torch >= 2.6.0
+torch>=2.6.0
+torchvision>=0.21.0
+
+# YOLOv8 (depende de torch)
+ultralytics>=8.3.30
